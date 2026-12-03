@@ -176,3 +176,4 @@ PlayerSection:Button({
 local SettingsTab = Library:CreateSettingsPage(Window, SettingsPage, Window:Watermark(), Window:KeybindList())
 
 Library:CheckAutoLoad(Window)
+
