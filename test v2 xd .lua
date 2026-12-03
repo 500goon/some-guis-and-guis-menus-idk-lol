@@ -68,7 +68,7 @@ local Library do
         Style = Enum.EasingStyle.Quad,
         Direction = Enum.EasingDirection.Out
     },
-    FadeSpeed = 0.2,
+    FadeSpeed = 0.55,
     Themes = nil,
     Folders = {
         Directory = "wings",
@@ -4376,11 +4376,14 @@ Library.Page = function(self, Data)
         Page.Active = IsOpen
         Debounce = true
 
+        local slideInfo = TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+
         if not Direction then
             if IsOpen then
                 Items["SubTabs"].Instance.Visible = true
                 Items["Page"].Instance.Parent = Page.Window.Items["Content"].Instance
                 Items["Page"].Instance.Visible = true
+                Items["Page"].Instance.Position = UDim2New(0, 0, 0, 40)
             end
         end
 
@@ -4401,6 +4404,9 @@ Library.Page = function(self, Data)
             Items["Text"]:Tween(nil, {
                 TextTransparency = 0
             })
+            Items["Page"]:Tween(slideInfo, {
+                Position = UDim2New(0, 0, 0, 0)
+            })
         else
             Items["InactiveButton"]:Tween(nil, {
                 BackgroundTransparency = 1
@@ -4417,6 +4423,9 @@ Library.Page = function(self, Data)
             })
             Items["Text"]:Tween(nil, {
                 TextTransparency = 0.55
+            })
+            Items["Page"]:Tween(slideInfo, {
+                Position = UDim2New(0, 0, 0, 30)
             })
         end
 
@@ -4649,7 +4658,10 @@ Library.Pages.SubPage = function(self, Data)
         if IsOpen then
             Items["Page"].Instance.Parent = Subpage.Page.Items["Columns"].Instance
             Items["Page"].Instance.Visible = true
+            Items["Page"].Instance.Position = UDim2New(0, 0, 0, 40)
         end
+
+        local slideInfo = TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 
         if Subpage.Active then
             Items["Inactive"]:Tween(nil, {
@@ -4668,7 +4680,7 @@ Library.Pages.SubPage = function(self, Data)
             Items["Text"]:Tween(nil, {
                 TextTransparency = 0
             })
-            Items["Page"]:Tween(TweenInfo.new(0.75, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+            Items["Page"]:Tween(slideInfo, {
                 Position = UDim2New(0, 0, 0, 0)
             })
         else
@@ -4688,8 +4700,8 @@ Library.Pages.SubPage = function(self, Data)
             Items["Text"]:Tween(nil, {
                 TextTransparency = 0.55
             })
-            Items["Page"]:Tween(TweenInfo.new(0.75, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
-                Position = UDim2New(0, 0, 0, 60)
+            Items["Page"]:Tween(slideInfo, {
+                Position = UDim2New(0, 0, 0, 30)
             })
         end
 
