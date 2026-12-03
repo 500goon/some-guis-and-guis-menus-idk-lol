@@ -1,4 +1,4 @@
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/BugBuster3000/sametlibs/refs/heads/main/Neverlose%20Reloaded/Source"))()
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/500goon/some-guis-and-guis-menus-idk-lol/refs/heads/main/test.lua"))()
 
 local Window = Library:Window({
     Name = "Neverlose",
