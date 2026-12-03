@@ -68,7 +68,7 @@ local Library do
         Style = Enum.EasingStyle.Quad,
         Direction = Enum.EasingDirection.Out
     },
-    FadeSpeed = 0.55,
+    FadeSpeed = 0.65,
     Themes = nil,
     Folders = {
         Directory = "wings",
@@ -4376,14 +4376,14 @@ Library.Page = function(self, Data)
         Page.Active = IsOpen
         Debounce = true
 
-        local slideInfo = TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        local slideInfo = TweenInfo.new(0.55, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 
         if not Direction then
             if IsOpen then
                 Items["SubTabs"].Instance.Visible = true
                 Items["Page"].Instance.Parent = Page.Window.Items["Content"].Instance
                 Items["Page"].Instance.Visible = true
-                Items["Page"].Instance.Position = UDim2New(0, 0, 0, 40)
+                Items["Page"].Instance.Position = UDim2New(0, 0, 0, 55)
             end
         end
 
@@ -4425,7 +4425,7 @@ Library.Page = function(self, Data)
                 TextTransparency = 0.55
             })
             Items["Page"]:Tween(slideInfo, {
-                Position = UDim2New(0, 0, 0, 30)
+                Position = UDim2New(0, 0, 0, 40)
             })
         end
 
@@ -4468,12 +4468,26 @@ Library.Page = function(self, Data)
         end
     end
     Items["InactiveButton"]:Connect("MouseButton1Down", function()
-        for _, v in Page.Window.Pages, nil, nil do
-            if v == Page and Page.Active then
-                return
-            end
+        if Page.Active then
+            return
+        end
 
-            v:Turn(v == Page)
+        -- sequential switch: fade old out first, then fade new in
+        local currentPage
+        for _, v in Page.Window.Pages, nil, nil do
+            if v.Active then
+                currentPage = v
+                break
+            end
+        end
+
+        if currentPage then
+            currentPage:Turn(false)
+            task.delay(Library.FadeSpeed * 0.85, function()
+                Page:Turn(true)
+            end)
+        else
+            Page:Turn(true)
         end
     end)
 
@@ -4658,10 +4672,10 @@ Library.Pages.SubPage = function(self, Data)
         if IsOpen then
             Items["Page"].Instance.Parent = Subpage.Page.Items["Columns"].Instance
             Items["Page"].Instance.Visible = true
-            Items["Page"].Instance.Position = UDim2New(0, 0, 0, 40)
+            Items["Page"].Instance.Position = UDim2New(0, 0, 0, 55)
         end
 
-        local slideInfo = TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+        local slideInfo = TweenInfo.new(0.55, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
 
         if Subpage.Active then
             Items["Inactive"]:Tween(nil, {
@@ -4701,7 +4715,7 @@ Library.Pages.SubPage = function(self, Data)
                 TextTransparency = 0.55
             })
             Items["Page"]:Tween(slideInfo, {
-                Position = UDim2New(0, 0, 0, 30)
+                Position = UDim2New(0, 0, 0, 40)
             })
         end
 
@@ -4742,12 +4756,25 @@ Library.Pages.SubPage = function(self, Data)
         end
     end
     Items["Inactive"]:Connect("MouseButton1Down", function()
-        for _, v in Subpage.Page.SubPages, nil, nil do
-            if v == Subpage and Subpage.Active then
-                return
-            end
+        if Subpage.Active then
+            return
+        end
 
-            v:Turn(v == Subpage)
+        local currentSub
+        for _, v in Subpage.Page.SubPages, nil, nil do
+            if v.Active then
+                currentSub = v
+                break
+            end
+        end
+
+        if currentSub then
+            currentSub:Turn(false)
+            task.delay(Library.FadeSpeed * 0.85, function()
+                Subpage:Turn(true)
+            end)
+        else
+            Subpage:Turn(true)
         end
     end)
 
@@ -8758,3 +8785,6 @@ end
 
 getgenv().Library = Library
 return Library
+
+
+
